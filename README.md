@@ -1,101 +1,33 @@
 # Visual Language Switcher
 
-![Backdrop CMS](https://img.shields.io/badge/Backdrop-CMS-0073aa.svg)
-![License](https://img.shields.io/badge/license-GPL--2.0--or--later-green.svg)
+[ZentriGate Toolbox](https://zentrigate.com/) · [Source and issues](https://github.com/hyperclock-2/visual_language_switcher)
 
-A visual, configurable language switcher for Backdrop CMS with country flags from FamFamFam. Perfect for multilingual sites wanting intuitive, visual language selection.
+Add language links to your Backdrop CMS header. The block uses the links supplied by Backdrop, including translated destinations. It does not translate page content.
 
-**This is an original Backdrop CMS module, not a port from Drupal. It provides modern, visual language switching as a maintained alternative to abandoned solutions.**
+## Setup
 
-## 🚀 Features
+1. Enable at least two languages and configure language detection.
+2. Open **Configuration → Regional → Visual Language Switcher** at `admin/config/regional/visual-language-switcher`.
+3. Select a display mode and save. In **Structure → Layouts**, place the Visual Language Switcher block in the header of each relevant layout.
 
-- **Country Flags** - Visual language identification with FamFamFam flag icons
-- **Multiple Display Modes** - Flag with name, flag only, or text only
-- **Native Language Names** - Displays languages in their native form (Deutsch, Español, Français)
-- **Responsive Design** - Works perfectly on all devices
-- **Admin Configuration** - Simple settings page for display preferences
-- **No JavaScript Required** - Lightweight and fast
+| Mode | Example |
+|---|---|
+| Flag with language name | 🇬🇧 English |
+| Only flag | 🇬🇧 |
+| Only language name | English |
+| Only language code | EN |
+| Flag with language code | 🇬🇧 EN |
 
-## 📦 Installation
+The examples illustrate the labels. Actual flags use the bundled FamFamFam PNGs. The default is flag with name. Regional codes retain their suffix, e.g. EN-US. Code links include the full language name in the accessible label and tooltip. Missing flag images fall back to text. Existing theme selectors remain available, including `.visual-language-switcher`, `.language-flag` and `.language-name`. Use `.language-code` for the new labels.
 
-1. Download and extract to your `modules/` directory
-2. Ensure FamFamFam flag icons are in the `flags/` subdirectory
-3. Enable at **Modules** (`admin/modules`)
-4. Configure at **Configuration → Regional → Visual Language Switcher** (`admin/config/regional/visual-language-switcher`)
-5. Place block at **Structure → Block layout** (`admin/structure/block`)
+Flag artwork by FamFamFam. See [the original public domain notice](flags/readme.txt).
 
-**Note:** When installing manually, you can use `modules/custom/` for organization, but Backdrop's installer will place contrib modules in `modules/`.
+## Installation and upgrades
 
-## ⚙️ Configuration
+Copy the complete `visual_language_switcher` directory into your Backdrop modules directory. Enable the module under Functionality. For an existing installation, back up your files and database, update in place and clear caches. No uninstall or schema change is needed. Existing settings remain active. No extra JavaScript is required.
 
-### Display Options:
-- **Flag with Name** - 🇩🇪 Deutsch (visual + clear)
-- **Only Flag** - 🇩🇪 (compact, visual)
-- **Only Name** - Deutsch (text-only, accessible)
+## Credits and license
 
-### Settings:
-- **Display mode** - Choose how languages appear to users
+Originally developed by Max Elements as part of the Max Elements Toolbox. Now maintained by [ZentriGate](https://zentrigate.com/) under the same [hyperclock-2](https://github.com/hyperclock-2) account.
 
-## 🎯 Usage
-
-1. **Enable module** and configure display preferences
-2. **Ensure languages** are configured in Backdrop's locale settings
-3. **Place block** in any region (typically header/navigation)
-4. **Users can intuitively** switch languages with visual cues
-
-## 🛠️ For Developers
-
-### Template Override:
-Override the language switcher output by creating:
-`templates/links--visual-language-switcher.tpl.php`
-
-### CSS Styling:
-```css
-.visual-language-switcher {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.visual-language-switcher .language-flag {
-  width: 20px;
-  height: 15px;
-  border-radius: 2px;
-}
-```
-
-## 🤝 Contributing
-
-We welcome contributions! Please feel free to:
-- Submit issues and feature requests
-- Create merge requests with improvements  
-- Suggest additional flag mappings or display options
-
-## 👤 Credits
-
-**Developed by Max Elements**  
-This is an original Backdrop CMS module, built specifically for the Backdrop ecosystem as part of the Max Elements Toolbox.
-
-## 📄 License
-
-This project is licensed under the GPL-2.0-or-later License - see the [LICENSE](LICENSE) file for details.
-
-## 🏢 About Max Elements
-
-Visual Language Switcher is maintained by [Max Elements](https://max-elements.com/), providing premium web development and cybersecurity solutions.
-
-## 🧰 Max Elements Toolbox
-
-**Max Elements Toolbox** represents our commitment to building and maintaining quality Backdrop CMS modules and themes for the community.
-
-This toolbox includes:
-- Essential utility modules (like Dynamic Copyright and Visual Language Switcher)
-- Professional themes
-- Client-proven solutions  
-- All maintained long-term as part of our business offerings
-
-Visual Language Switcher is part of this ongoing initiative to contribute quality tools to the Backdrop ecosystem.
-
----
-
-*Built with care for the Backdrop CMS community* 🛠️
+[GPL-2.0-or-later](LICENSE.txt). See [change history](CHANGELOG.md).

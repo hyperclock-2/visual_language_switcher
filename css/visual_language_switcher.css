@@ -94,3 +94,13 @@
 }
 
 /* Version 1.1 */
+
+.visual-language-switcher .display-mode-flag_with_code .language-flag,
+.visual-language-switcher .display-mode-flag_with_name .language-flag {
+  margin: 0;
+  margin-inline-end: 5px;
+}
+.visual-language-switcher .language-code {
+  white-space: nowrap;
+  letter-spacing: 0.035em;
+}

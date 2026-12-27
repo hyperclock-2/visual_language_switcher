@@ -16,16 +16,14 @@ function visual_language_switcher_admin_form($form, &$form_state) {
     '#markup' => '<p>' . t('Configure how the Visual Language Switcher should display languages.') . '</p>',
   );
   
+  $modes = visual_language_switcher_display_modes();
   $form['display_mode'] = array(
     '#type' => 'radios',
     '#title' => t('Display mode'),
     '#description' => t('Choose how languages should be displayed in the Visual Language Switcher.'),
-    '#options' => array(
-      'flag_with_name' => t('Flag with language name'),
-      'only_flag' => t('Only flag'),
-      'only_name' => t('Only language name'),
-    ),
-    '#default_value' => isset($display_mode) ? $display_mode : 'flag_with_name',
+    '#options' => $modes,
+    '#default_value' => isset($modes[$display_mode]) ? $display_mode : 'flag_with_name',
+    '#required' => TRUE,
   );
   
   // Add submit button

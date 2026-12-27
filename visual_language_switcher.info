@@ -1,6 +1,6 @@
-name = Visual Language Switcher  
-description = Language switcher with country flags and multiple display modes. Part of Max Elements Toolbox.
-package = Translation
+name = Visual Language Switcher
+description = Language switcher with names, codes and optional flags. Part of ZentriGate Toolbox.
+package = ZentriGate
 core = 1.x
 backdrop = 1.x
 
@@ -12,6 +12,6 @@ tags[] = user interface
 configure = admin/config/regional/visual-language-switcher
 
 ; Maintainer
-maintainers[hyperclock-2] = Max Elements
+maintainers[hyperclock-2] = ZentriGate
 maintainers_wanted = FALSE
 

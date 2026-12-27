@@ -42,7 +42,7 @@ function visual_language_switcher_block_info() {
   $blocks['language_switcher'] = array(
     'info' => t('Visual Language Switcher'),
     'description' => t('Displays language switcher with country flags.'),
-    'cache' => BACKDROP_CACHE_GLOBAL,
+    'cache' => BACKDROP_NO_CACHE,
   );
   
   return $blocks;
@@ -84,7 +84,11 @@ function visual_language_switcher_block_content() {
   
   // Get display settings
   $config = config('visual_language_switcher.settings');
-  $display_mode = $config->get('display_mode', 'flag_with_name');
+  $display_mode = $config->get('display_mode');
+  $modes = visual_language_switcher_display_modes();
+  if (!isset($modes[$display_mode])) {
+    $display_mode = 'flag_with_name';
+  }
   
   // Flag mapping
   $flag_map = visual_language_switcher_get_flag_mapping();
@@ -92,39 +96,54 @@ function visual_language_switcher_block_content() {
   $custom_links = array();
   
   foreach ($links->links as $langcode => $link) {
+    if (empty($link['language']) || !isset($link['href'])) {
+      continue;
+    }
     $language = $link['language'];
-    $flag = isset($flag_map[$langcode]) ? $flag_map[$langcode] : $langcode;
-    $flag_img = '<img src="' . base_path() . backdrop_get_path('module', 'visual_language_switcher') . '/flags/' . $flag . '.png" alt="' . $language->name . '" title="' . $language->name . '" class="language-flag" />';
-    
-    // Build title based on display mode
-    switch ($display_mode) {
-      case 'only_flag':
-        $title = $flag_img;
-        break;
-      case 'only_name':
-        $title = $language->native;
-        break;
-      case 'flag_with_name':
-      default:
-        $title = $flag_img . ' <span class="language-name">' . $language->native . '</span>';
-        break;
+    $code = strtoupper(str_replace('_', '-', $langcode));
+    $name = !empty($language->native) ? $language->native : (!empty($language->name) ? $language->name : $code);
+    $flag_img = '';
+    if (in_array($display_mode, array('flag_with_name', 'flag_with_code', 'only_flag'), TRUE)) {
+      $key = strtolower($code);
+      $flag = isset($flag_map[$key]) ? $flag_map[$key] : $key;
+      $file = backdrop_get_path('module', 'visual_language_switcher') . '/flags/' . $flag . '.png';
+      if (preg_match('/^[a-z]{2,16}$/D', $flag) && is_file(__DIR__ . '/flags/' . $flag . '.png')) {
+        $flag_img = '<img src="' . check_plain(base_path() . $file) . '" alt="" class="language-flag" />';
+      }
     }
-    
-    $custom_links[$langcode] = array(
-      'title' => $title,
-      'href' => $link['href'],
-      'language' => $language,
-      'html' => TRUE,
-      'attributes' => array(
-        'class' => array('language-link', 'language-link-' . $langcode, 'display-mode-' . $display_mode),
-      ),
-    );
-    
+
+    $code_mode = in_array($display_mode, array('only_code', 'flag_with_code'), TRUE);
+    $title = $flag_img;
+    if ($display_mode !== 'only_flag' || $flag_img === '') {
+      $title .= $code_mode
+        ? '<span class="language-code">' . check_plain($code) . '</span>'
+        : '<span class="language-name">' . check_plain($name) . '</span>';
+    }
+
+    // Keep Backdrop's translated destinations, queries and fragments.
+    $link['title'] = $title;
+    $link['html'] = TRUE;
+    $attributes = isset($link['attributes']) ? $link['attributes'] : array();
+    $classes = isset($attributes['class']) ? (array) $attributes['class'] : array();
+    $classes[] = 'language-link';
+    $classes[] = 'language-link-' . $langcode;
+    $classes[] = 'display-mode-' . $display_mode;
+    $attributes['lang'] = str_replace('_', '-', $langcode);
+    $attributes['title'] = $name;
+    $attributes['aria-label'] = $code_mode ? $code . ' — ' . $name : $name;
     if ($langcode == $current_language) {
-      $custom_links[$langcode]['attributes']['class'][] = 'active';
+      $classes[] = 'active';
+      $attributes['aria-current'] = 'true';
     }
+    $attributes['class'] = array_unique($classes);
+    $link['attributes'] = $attributes;
+    $custom_links[$langcode] = $link;
   }
-  
+
+  if (!$custom_links) {
+    return array();
+  }
+
   $output = array(
     '#theme' => 'links__language_block',
     '#links' => $custom_links,
@@ -179,5 +198,18 @@ function visual_language_switcher_get_flag_mapping() {
     'lt' => 'lt',
     'lv' => 'lv',
     'et' => 'ee',
+  );
+}
+
+/**
+ * Display choices shared by the admin form and block renderer.
+ */
+function visual_language_switcher_display_modes() {
+  return array(
+    'flag_with_name' => t('Flag with language name'),
+    'only_flag' => t('Only flag'),
+    'only_name' => t('Only language name'),
+    'only_code' => t('Only language code (EN, DE, FR)'),
+    'flag_with_code' => t('Flag with language code'),
   );
 }
